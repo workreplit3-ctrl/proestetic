@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-cream font-sans text-espresso antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium tracking-tight text-espresso;
+  }
+
+  ::selection {
+    @apply bg-sand text-espresso;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-taupe ring-offset-2 ring-offset-cream;
+  }
+}
+
+@layer components {
+  .section {
+    @apply scroll-mt-20 px-5 py-20 sm:px-8 md:py-28;
+  }
+
+  .container-x {
+    @apply mx-auto w-full max-w-6xl;
+  }
+
+  .eyebrow {
+    @apply mb-4 inline-flex items-center gap-3 text-xs font-medium uppercase tracking-[0.22em] text-taupe;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-cocoa px-7 py-3.5 text-sm font-medium tracking-wide text-cream shadow-soft transition duration-300 hover:-translate-y-0.5 hover:bg-espresso active:translate-y-0 active:scale-[0.98];
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-cocoa/25 bg-transparent px-7 py-3.5 text-sm font-medium tracking-wide text-cocoa transition duration-300 hover:border-cocoa/60 hover:bg-milk active:scale-[0.98];
+  }
+
+  .card {
+    @apply rounded-3xl border border-sand/80 bg-milk/60 transition duration-500 hover:-translate-y-1 hover:shadow-soft;
+  }
+
+  .input {
+    @apply w-full rounded-2xl border border-sand bg-cream px-4 py-3.5 text-base text-espresso placeholder:text-taupe/60 transition focus:border-taupe focus:bg-white focus:outline-none focus:ring-2 focus:ring-taupe/30;
+  }
+
+  .label {
+    @apply mb-2 block text-sm font-medium text-cocoa;
+  }
+
+  .prose-policy h2 {
+    @apply mt-12 mb-3 text-2xl sm:text-3xl;
+  }
+
+  .prose-policy p {
+    @apply mt-4 leading-relaxed text-cocoa;
+  }
+
+  .prose-policy ul {
+    @apply mt-4 list-disc space-y-2 pl-6 leading-relaxed text-cocoa marker:text-latte;
+  }
+
+  .select-chevron {
+    appearance: none;
+    padding-right: 3rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%238C7360' d='M5.5 7.5 10 12l4.5-4.5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 1.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

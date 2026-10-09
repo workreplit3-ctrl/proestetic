@@ -1,0 +1,18 @@
+# зависимости и сборка
+node_modules/
+.next/
+out/
+build/
+coverage/
+
+# секреты: никогда не коммитьте
+.env
+.env.local
+.env*.local
+.vercel
+
+# служебные файлы
+*.tsbuildinfo
+next-env.d.ts
+.DS_Store
+npm-debug.log*
